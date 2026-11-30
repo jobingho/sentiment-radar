@@ -391,7 +391,8 @@ async function fetchNotices(code){
 
 /* 板块成分股（用于主线内个股候选） */
 async function fetchSectorStocks(bkCode){
-  const ck='bkstocks_'+bkCode;const hit=cacheGet(ck,1800000);if(hit)return hit;
+  /* v2 缓存键：旧版按涨幅排序的成分股缓存会导致分池全部落入博弈池，换键强制失效 */
+  const ck='bkstocks_v2_'+bkCode;const hit=cacheGet(ck,1800000);if(hit)return hit;
   /* 按成交额排序取主线中军+龙头：若按涨幅排序，强势市场全是涨停股，无法区分趋势池与博弈池 */
   const u=EM_PUSH+'clist/get?pn=1&pz=60&po=1&np=1&fltt=2&invt=2&fid=f6&fs=b%3A'+bkCode+'&fields=f12,f14,f2,f3,f6,f8,f9,f20,f23,f62';
   const d=await jsonp(u,'cb');
